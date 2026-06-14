@@ -18,6 +18,7 @@ A simple Python project that converts multiple image frames into an animated GIF
 
 ## Project Structure
 
+```text
 gif-maker-python/
 │
 ├── frames/
@@ -25,6 +26,7 @@ gif-maker-python/
 ├── gif_creator.py
 ├── requirements.txt
 └── README.md
+```
 
 ## Installation
 
