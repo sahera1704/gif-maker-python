@@ -1,5 +1,6 @@
 from PIL import Image
 import os
+import sys
 
 frames_folder = "frames"
 output_gif = "output/animation.gif"
@@ -7,6 +8,11 @@ output_gif = "output/animation.gif"
 images = []
 
 target_size = (800, 800)
+if len(sys.argv) < 2:
+    print("Usage: py gif_creator.py <duration>")
+    sys.exit()
+
+duration = int(sys.argv[1])
 
 for file in sorted(os.listdir(frames_folder)):
     if file.endswith((".jpg", ".jpeg", ".png")):
@@ -23,7 +29,7 @@ if images:
         output_gif,
         save_all=True,
         append_images=images[1:],
-        duration=200,
+        duration=duration,
         loop=0
     )
 
